@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+/*
+  Visual world: PET itself, in Ganesha Ecosphere's own greens.
+  Their deep teal (#123530) owns whole fields, their light green (#f4fbef) is
+  the reading ground, their brand green (#027a3a) is the accent, and the plant
+  floor after dark carries the breakdown workflow.
+  Type is the client's own pair: Noto Sans for headings and figures, Outfit for text.
+*/
+
+@theme inline {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-noto), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* grounds */
+  --color-paper: #f4fbef;
+  --color-paper-2: #e6f0e4;
+  --color-card: #ffffff;
+  --color-bottle: #123530;
+  --color-bottle-2: #18443d;
+  --color-bottle-3: #22594f;
+  --color-floor: #081a17;
+  --color-floor-2: #0e2623;
+  --color-floor-3: #17362f;
+
+  /* ink */
+  --color-ink: #10231f;
+  --color-ink-2: #3b4f4a;
+  --color-ink-3: #5a6e68;
+  --color-line: #c9d9d0;
+  --color-line-2: #e0ebe2;
+
+  /* material accents */
+  --color-pet: #027a3a;
+  --color-pet-soft: #e3f6e6;
+  --color-mint: #a6e37f;
+  --color-water: #257de0;
+  --color-water-soft: #dbe9fb;
+  --color-flake: #f47230;
+  --color-flake-soft: #fde4d6;
+
+  /* status: reserved, always paired with an icon and a label */
+  --color-good: #0aac23;
+  --color-good-ink: #006c10;
+  --color-warn: #fbb315;
+  --color-warn-ink: #7a5200;
+  --color-serious: #f18a59;
+  --color-critical: #dc3c3d;
+  --color-critical-ink: #a82425;
+
+  /* departments on the floor: three validated hues and a neutral, always labelled */
+  --color-dept-mech: #338ced;
+  --color-dept-elec: #d28e05;
+  --color-dept-prod: #00a888;
+  --color-dept-qual: #c9d6cf;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-data: 4px;
+  --radius-control: 10px;
+  --radius-frame: 20px;
+
+  --shadow-frame: 0 1px 0 rgb(16 35 31 / 0.04), 0 18px 40px -18px rgb(8 26 23 / 0.38);
+  --shadow-lift: 0 1px 0 rgb(16 35 31 / 0.04), 0 10px 24px -14px rgb(8 26 23 / 0.32);
+}
+
+:root {
+  --gutter: clamp(20px, 4vw, 56px);
+  --nav-h: 64px;
+}
+
+/* A field sets the ground and the inks every component inside it reads. */
+:root,
+[data-field="paper"],
+[data-field="paper-2"],
+[data-field="card"] {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --fg-2: var(--color-ink-2);
+  --fg-3: var(--color-ink-3);
+  --rule: var(--color-line);
+  --accent: var(--color-bottle);
+  --accent-fill: var(--color-pet);
+  --surface: var(--color-card);
+  --on-accent: #ffffff;
+}
+[data-field="paper-2"] {
+  --bg: var(--color-paper-2);
+  --rule: #bccfc4;
+}
+/* a white product surface inside any field */
+[data-field="card"] {
+  --bg: var(--color-card);
+  --rule: var(--color-line-2);
+}
+[data-field="bottle"] {
+  --bg: var(--color-bottle);
+  --fg: #f2f8ee;
+  --fg-2: #bfd9cf;
+  --fg-3: #9dbfb2;
+  --rule: rgb(255 255 255 / 0.16);
+  --accent: var(--color-mint);
+  --accent-fill: var(--color-mint);
+  --surface: var(--color-bottle-2);
+  --on-accent: var(--color-ink);
+}
+[data-field="floor"] {
+  --bg: var(--color-floor);
+  --fg: #edf5ea;
+  --fg-2: #a8c2b9;
+  --fg-3: #7e9a90;
+  --rule: rgb(255 255 255 / 0.12);
+  --accent: var(--color-mint);
+  --accent-fill: var(--color-mint);
+  --surface: var(--color-floor-2);
+  --on-accent: var(--color-ink);
+}
+[data-field] {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--color-bottle-3) var(--color-paper-2);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-bottle);
+  color: var(--color-paper);
+}
+[data-field="bottle"] ::selection,
+[data-field="floor"] ::selection {
+  background: var(--color-mint);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-fill);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bottle-3);
+  border: 3px solid var(--color-paper-2);
+  border-radius: 8px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* ------- layout ------- */
+
+@utility wrap {
+  width: min(100% - 2 * var(--gutter), 1320px);
+  margin-inline: auto;
+}
+
+@utility section-pad {
+  padding-block: clamp(72px, 9vw, 148px);
+}
+
+/* ------- type: Noto Sans heads, Outfit reads ------- */
+
+@utility t-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 4.6vw + 0.6rem, 4.9rem);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@utility t-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 2.7vw + 0.6rem, 3.2rem);
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@utility t-h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 0.9vw + 1rem, 1.7rem);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+@utility t-h4 {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+@utility t-lede {
+  font-size: clamp(1.1rem, 0.5vw + 1rem, 1.3rem);
+  line-height: 1.5;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+@utility t-small {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+@utility t-micro {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* figures that must line up in a column */
+@utility t-num {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* ------- shared pieces ------- */
+
+/* The clause reference: the brief's own numbering, used wherever a block answers it. */
+@utility clause-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.18em 0.6em 0.14em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+/* heading lines are masked while SplitText reveals them */
+.split-line-mask {
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* thin scrollbars inside product frames */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* the block a requirement-checklist link points at, outlined for a moment */
+[data-point-focus] {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 6px;
+  border-radius: 12px;
+  transition: outline-color 0.6s;
+}
